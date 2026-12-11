@@ -1,0 +1,17 @@
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^api/v1/?(.*)$ api.php?route=$1 [QSA,L]
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<FilesMatch "^(_common|db)\.php$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|png|webp)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
